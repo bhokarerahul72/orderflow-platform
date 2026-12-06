@@ -52,7 +52,7 @@ flowchart TB
 
 ### Local
 
-Docker Compose runs the UI, two services, two PostgreSQL instances, and Kafka. Each service can also be run from the IDE against the same dependencies. Seed data provides known products and stock.
+Docker Compose runs the two PostgreSQL instances and Kafka. Run the Order Service and Inventory Service from their repositories with Maven, and run the UI with npm against those dependencies. The inventory service migration seeds known products and stock.
 
 ### Future AWS deployment
 

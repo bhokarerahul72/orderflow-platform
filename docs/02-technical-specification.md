@@ -139,7 +139,7 @@ Initial local environment is for trusted local use and must be clearly labeled a
 
 ## 10. Deployment and delivery
 
-Local development uses Compose services for PostgreSQL databases, Kafka (KRaft mode image), backend services, and frontend. GitHub Actions should build Java and frontend, run unit/integration checks, and build container images. AWS direction is ECS/Fargate behind ALB, RDS, managed Kafka, CloudWatch, secrets manager, and private networking. Cloud deployment is not part of MVP acceptance and must not create paid resources automatically.
+Local development uses Compose for the two PostgreSQL databases and Kafka (KRaft mode image); the backend services and frontend run from their own repositories against those dependencies. GitHub Actions build the Java services and frontend and validate event schemas; container-image publishing and end-to-end workflow automation remain planned delivery work. AWS direction is ECS/Fargate behind ALB, RDS, managed Kafka, CloudWatch, secrets manager, and private networking. Cloud deployment is not part of MVP acceptance and must not create paid resources automatically.
 
 ## 11. Technical decision log
 
