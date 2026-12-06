@@ -1,0 +1,40 @@
+name: orderflow-local
+services:
+  order-db:
+    image: postgres:17.6-alpine
+    environment:
+      POSTGRES_DB: orderflow_orders
+      POSTGRES_USER: ${POSTGRES_USER:-orderflow}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-orderflow}
+    ports: ["5433:5432"]
+    volumes: ["order-db-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d orderflow_orders"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  inventory-db:
+    image: postgres:17.6-alpine
+    environment:
+      POSTGRES_DB: orderflow_inventory
+      POSTGRES_USER: ${POSTGRES_USER:-orderflow}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-orderflow}
+    ports: ["5434:5432"]
+    volumes: ["inventory-db-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d orderflow_inventory"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  kafka:
+    image: apache/kafka:4.4.0
+    ports: ["9092:9092"]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  order-db-data:
+  inventory-db-data:

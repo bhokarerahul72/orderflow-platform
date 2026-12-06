@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bhokarerahul72/orderflow-platform/contracts/events/v1/inventory-rejected.schema.json",
+  "title": "InventoryRejected v1",
+  "type": "object", "additionalProperties": false,
+  "required": ["eventId", "eventType", "schemaVersion", "occurredAt", "correlationId", "aggregateId", "payload"],
+  "properties": {
+    "eventId": { "type": "string", "format": "uuid" }, "eventType": { "const": "InventoryRejected" },
+    "schemaVersion": { "const": 1 }, "occurredAt": { "type": "string", "format": "date-time" },
+    "correlationId": { "type": "string", "minLength": 1 }, "aggregateId": { "type": "string", "format": "uuid" },
+    "payload": { "type": "object", "additionalProperties": false, "required": ["orderId", "reasonCode", "affectedProductIds"], "properties": {
+      "orderId": { "type": "string", "format": "uuid" }, "reasonCode": { "enum": ["INSUFFICIENT_STOCK", "UNKNOWN_PRODUCT"] },
+      "affectedProductIds": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
+    } }
+  }
+}

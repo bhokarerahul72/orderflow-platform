@@ -1,0 +1,18 @@
+name: Validate event contracts
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Parse all event schemas
+        run: node -e "const fs=require('fs'); for (const f of fs.readdirSync('contracts/events/v1').filter(x=>x.endsWith('.json'))) JSON.parse(fs.readFileSync('contracts/events/v1/'+f, 'utf8'));"
